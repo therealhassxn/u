@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utility Bill Payment Collection System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Utility Bill Payment System</h1>
+    <nav id="nav" class="hidden">
+      <button data-go="home">Pay a bill</button>
+      <button data-go="history">History</button>
+      <button id="logout">Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="note">University demo project. No real payments. Do not use a real password.</p>
+
+    <section id="auth" class="card">
+      <h2 id="authTitle">Log in</h2>
+      <div id="authForm">
+        <label id="nameRow" class="hidden">Name <input id="name"></label>
+        <label>Email <input id="email" type="email"></label>
+        <label>Password <input id="password" type="password"></label>
+        <button type="button" class="main" id="authBtn">Log in</button>
+      </div>
+      <button class="link" id="demo">Demo login</button>
+      <button class="link" id="switch">New customer? Register</button>
+    </section>
+
+    <section id="home" class="card hidden">
+      <h2 id="welcome"></h2>
+      <div id="billForm">
+        <label>Utility service
+          <select id="service">
+            <option>Electricity</option>
+            <option>Water</option>
+            <option>Gas</option>
+          </select>
+        </label>
+        <label>Account number <input id="account" inputmode="numeric" value="100245"></label>
+        <button type="button" class="main" id="getBill">Get bill</button>
+      </div>
+      <p class="hint">Demo accounts: Electricity 100245, Water 200100, Gas 300100</p>
+      <button type="button" class="link" id="reset">Reset demo payments</button>
+    </section>
+
+    <section id="bill" class="card hidden">
+      <h2>Bill details</h2>
+      <dl id="billInfo"></dl>
+      <div id="payBox">
+        <label>Payment method
+          <select id="method"><option>Card</option><option>Wallet</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="reject"> Demo: make the bank reject the payment</label>
+        <button id="pay">Confirm payment</button>
+      </div>
+      <button class="link" data-go="home">Back</button>
+    </section>
+
+    <section id="receipt" class="card hidden">
+      <h2>Payment successful</h2>
+      <dl id="receiptInfo"></dl>
+      <button id="print">Print / Save receipt</button>
+      <button class="link" data-go="home">Pay another bill</button>
+    </section>
+
+    <section id="history" class="card hidden">
+      <h2>Payment history</h2>
+      <ul id="list"></ul>
+    </section>
+
+    <p id="msg" role="alert"></p>
+  </main>
+
+  <footer>
+    <p>Team: Ahmed Ayman Shawky, Hazem Abdelraziq Fathy, Hassan Mamdouh Hassan, Hassan Ismail Sobhy Ismail, Elbaraa Ashraf Shawkey, Emad louis Ayed</p>
+    <p>Doctor: Hadeer Mahmoud | T.A: Ahmed Gamal</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
